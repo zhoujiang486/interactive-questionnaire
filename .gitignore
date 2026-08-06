@@ -1,0 +1,10 @@
+node_modules/
+release/
+test-output/
+tmp/
+output/
+*.pdf
+*.docx
+制作简历.py
+生成润色简历.py
+*.log

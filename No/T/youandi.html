@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You and I</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+
+        }
+
+        .text {
+            font-size: 105px;
+            font-weight: bold;
+            color: #333;
+            opacity: 0;
+            animation: fadeIn 2s ease-in forwards;
+            white-space: nowrap;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .red-text {
+            font-size: 60px; /* 放大三倍 */
+            font-weight: bold;
+            color: #ff4d4d;
+            opacity: 0;
+            animation: fadeInRed 2s ease-in 2s forwards;
+            text-align: center;
+
+        }
+
+        @keyframes fadeInRed {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+    </style>
+    <link rel="stylesheet" href="survey-ui.css">
+</head>
+<body>
+    <div id="text1" class="text">就 让我成为你幸福的唯一原因</div>
+    <div id="text2" class="red-text">因为我，你才能幸福</div>
+    <script src="ending.js" data-ending="only-happiness" data-title="唯一幸福" data-delay="5200"></script>
+
+    <script>
+        // 先显示白底黑字，2秒后黑屏，再显示红字
+        setTimeout(() => {
+            document.body.style.backgroundColor = 'black';
+            document.getElementById('text1').style.display = 'none';
+            document.getElementById('text2').style.display = 'block';
+        }, 2500);
+    </script>
+</body>
+</html>

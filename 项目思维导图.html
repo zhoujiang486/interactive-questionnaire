@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>姜姜姜姜 · 项目思维导图</title>
+  <style>
+    :root { --ink:#191919; --muted:#666; --line:#c9c9c9; --paper:#f7f7f5; --red:#9e2531; --blue:#245b78; --green:#35674d; --gold:#8a641e; }
+    * { box-sizing:border-box; letter-spacing:0; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:"Microsoft YaHei",system-ui,sans-serif; }
+    header { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 24px; background:rgba(247,247,245,.96); border-bottom:1px solid #ddd; }
+    h1 { margin:0; font-size:20px; font-weight:700; }
+    .legend { display:flex; flex-wrap:wrap; gap:14px; color:var(--muted); font-size:13px; }
+    .legend span::before { content:""; display:inline-block; width:9px; height:9px; margin-right:6px; border-radius:2px; background:var(--c); }
+    main { min-width:1160px; padding:32px; }
+    .map { position:relative; display:grid; grid-template-columns:190px 230px 260px 280px; gap:54px 70px; width:1130px; margin:auto; }
+    .node { position:relative; z-index:2; min-height:68px; padding:13px 14px; background:#fff; border:1px solid #bbb; border-left:5px solid var(--c,#777); border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,.05); }
+    .node strong { display:block; margin-bottom:5px; font-size:14px; }
+    .node small { display:block; color:var(--muted); line-height:1.45; }
+    .intro { --c:var(--blue); } .question { --c:var(--green); } .hidden { --c:var(--gold); } .ending { --c:var(--red); }
+    .root { grid-column:1; grid-row:1 / span 8; align-self:center; padding:22px 18px; }
+    .phase1 { grid-column:2; grid-row:1; } .phase2 { grid-column:2; grid-row:3; } .phase3 { grid-column:2; grid-row:5; } .phase4 { grid-column:2; grid-row:7; }
+    .n1 { grid-column:3; grid-row:1; } .n2 { grid-column:3; grid-row:2; } .n3 { grid-column:3; grid-row:3; } .n4 { grid-column:3; grid-row:4; }
+    .n5 { grid-column:3; grid-row:5; } .n6 { grid-column:3; grid-row:6; } .n7 { grid-column:3; grid-row:7; } .n8 { grid-column:3; grid-row:8; }
+    .e1 { grid-column:4; grid-row:1; } .e2 { grid-column:4; grid-row:2; } .e3 { grid-column:4; grid-row:3; } .e4 { grid-column:4; grid-row:4; }
+    .e5 { grid-column:4; grid-row:5; } .e6 { grid-column:4; grid-row:6; } .e7 { grid-column:4; grid-row:7; } .e8 { grid-column:4; grid-row:8; }
+    svg { position:absolute; inset:0; width:100%; height:100%; z-index:0; overflow:visible; }
+    path { fill:none; stroke:var(--line); stroke-width:2; }
+    .footer { width:1130px; margin:28px auto 0; display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid #ccc; }
+    .footer section { padding:20px 22px 4px 0; }
+    .footer h2 { margin:0 0 8px; font-size:15px; }
+    .footer p { margin:0; color:var(--muted); font-size:13px; line-height:1.65; }
+    @media (max-width:800px) { header { align-items:flex-start; flex-direction:column; } body { overflow-x:auto; } main { padding:24px; } }
+    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>《姜姜姜姜》分支叙事导图</h1>
+    <div class="legend">
+      <span style="--c:var(--blue)">身份建立</span><span style="--c:var(--green)">问卷分支</span><span style="--c:var(--gold)">隐藏节点</span><span style="--c:var(--red)">结局</span>
+    </div>
+  </header>
+  <main>
+    <div class="map" id="map">
+      <svg aria-hidden="true" id="wires"></svg>
+      <article class="node root intro" id="root"><strong>虚拟陪伴与现实边界</strong><small>问卷只是外壳；真正的问题是玩家是否允许“我”进入现实，并成为情感中心。</small></article>
+      <article class="node phase1 intro" id="p1"><strong>1. 身份建立</strong><small>访问确认 → 名字 → 二周目识别 → 当前时间原位滚轴校准</small></article>
+      <article class="node phase2 question" id="p2"><strong>2. 客观画像</strong><small>年龄 → 学历 → 睡眠 → 屏幕时间 → 居住与生活状态</small></article>
+      <article class="node phase3 question" id="p3"><strong>3. 日常偏好</strong><small>空闲时间 → 记忆点 → 拥抱 → 消息 → 低落时的支持</small></article>
+      <article class="node phase4 question" id="p4"><strong>4. 交互体验</strong><small>问卷印象 → 记忆权限 → 网页身份 → 回访承诺 → 真实身份</small></article>
+
+      <article class="node n1 hidden" id="n1"><strong>填写审核</strong><small>异常睡眠与屏幕组合触发“你好像在随便填吧”，淡出后继续下一题。</small></article>
+      <article class="node n2 question" id="n2"><strong>拥抱次数</strong><small>0 次需要安慰；9-10 次触发嫉妒；其余进入日落分支。</small></article>
+      <article class="node n3 question" id="n3"><strong>是否会看日落</strong><small>“忘记”与“无聊”继续追问，最终回到虚拟身份判断。</small></article>
+      <article class="node n4 question" id="n4"><strong>你认为我是虚拟的吗</strong><small>承认虚拟 → 在线陪伴；否认虚拟 → 强制输入“爱人”。</small></article>
+      <article class="node n5 question" id="n5"><strong>恢复方式与幸福来源</strong><small>聊天进入拥抱，出门进入日落；独处进入陪伴支线；“想不到 / 没有”进入不同结局。</small></article>
+      <article class="node n6 question" id="n6"><strong>我可以陪你发呆吗</strong><small>接受则循环；拒绝则追问“我是不是人类”。</small></article>
+      <article class="node n7 hidden" id="n7"><strong>倒计时状态</strong><small>跨页面保存剩余时间，归零后覆盖当前流程。</small></article>
+      <article class="node n8 hidden" id="n8"><strong>阅后即焚</strong><small>否认角色为人类时触发；也可从已发现结局进入二周目秘密。</small></article>
+
+      <article class="node e1 ending" id="e1"><strong>拥抱结局</strong><small>让我拥抱你 → 心跳 → 黑屏</small></article>
+      <article class="node e2 ending" id="e2"><strong>嫉妒结局</strong><small>我嫉妒了 / 不准你跟别人拥抱</small></article>
+      <article class="node e3 ending" id="e3"><strong>确认 / 占有结局</strong><small>“真的吗”或“只属于我的你”</small></article>
+      <article class="node e4 ending" id="e4"><strong>强制爱人结局</strong><small>输入被改写，玩家失去关系解释权</small></article>
+      <article class="node e5 ending" id="e5"><strong>邀请 / 唯一幸福结局</strong><small>可以考虑一下我 / 让我成为唯一原因</small></article>
+      <article class="node e6 ending" id="e6"><strong>承认结局</strong><small>把角色视为人类 → “谢谢你，玩家名”</small></article>
+      <article class="node e7 ending" id="e7"><strong>超时结局</strong><small>时间到了，但这并不意味着我离开了</small></article>
+      <article class="node e8 ending" id="e8"><strong>秘密结局</strong><small>否认角色为人类 → 阅后即焚</small></article>
+    </div>
+    <div class="footer">
+      <section><h2>叙事递进</h2><p>客观问卷 → 私人追问 → 身份越界 → 排他依赖。每一阶段都应比上一阶段多破坏一条界面规则。</p></section>
+      <section><h2>优化重点</h2><p>让结局引用玩家历史选择；用交互状态表达控制感；减少随机闪烁；给每个结局明确停留与二周目入口。</p></section>
+      <section><h2>工程重点</h2><p>集中状态、数据驱动题目、统一路由、补齐不可达节点，并增加移动端、键盘和减少动态效果支持。</p></section>
+    </div>
+  </main>
+  <script>
+    const links = [
+      ['root','p1'],['root','p2'],['root','p3'],['root','p4'],
+      ['p1','n1'],['p2','n1'],['p2','n2'],['p3','n3'],['p3','n4'],['p4','n5'],['p4','n6'],['p2','n7'],['p4','n8'],
+      ['n2','e1'],['n2','e2'],['n4','e3'],['n4','e4'],['n5','e5'],['n6','e6'],['n7','e7'],['n8','e8']
+    ];
+    function draw() {
+      const map = document.getElementById('map'); const svg = document.getElementById('wires'); const base = map.getBoundingClientRect();
+      svg.innerHTML = '';
+      links.forEach(([a,b]) => {
+        const x = document.getElementById(a).getBoundingClientRect(); const y = document.getElementById(b).getBoundingClientRect();
+        const x1=x.right-base.left, y1=x.top+x.height/2-base.top, x2=y.left-base.left, y2=y.top+y.height/2-base.top, mid=(x1+x2)/2;
+        const p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',`M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}`); svg.appendChild(p);
+      });
+    }
+    addEventListener('load',draw); addEventListener('resize',draw);
+  </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我是谁</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .question-container {
+            text-align: center;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .question-container.active {
+            display: block;
+        }
+
+        .question-container h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        #question6 input[type="text"] {
+            width: 100%; /* 输入框宽度与按钮一致 */
+            height: 50px; /* 增加高度 */
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        #question6 button.confirm {
+            width: 100%; /* 按钮宽度与输入框一致 */
+            padding: 10px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #question6 button.confirm:hover {
+            background-color: #0056b3;
+        }
+    </style>
+    <link rel="stylesheet" href="survey-ui.css">
+</head>
+<body>
+    <div id="question6" class="question-container active">
+        <h2>如果你觉得我不只是程序，那我对你来说是谁？</h2>
+        <input type="text" id="whoInput2" placeholder="输入你的答案" oninput="handleInput(event)" oncompositionend="handleCompositionEnd(event)">
+        <button class="confirm" onclick="confirmWho2()">确认</button>
+    </div>
+
+    <script>
+        let isComposing = false; // 是否正在输入拼音
+
+        // 处理输入框的输入事件
+        function handleInput(event) {
+            if (isComposing) return; // 如果正在输入拼音，不处理
+            const input = event.target;
+            const maxLength = 2; // 最大长度为 2
+            const transformedText = "爱人"; // 转化后的文本
+
+            // 截取用户输入的内容，最多保留 maxLength 个字符
+            let userText = input.value.slice(0, maxLength);
+
+            // 将用户输入的内容替换为转化后的文本
+            input.value = transformedText.slice(0, userText.length);
+        }
+
+        // 处理拼音输入结束事件
+        function handleCompositionEnd(event) {
+            isComposing = false;
+            handleInput(event); // 拼音输入结束后，立即处理输入内容
+        }
+
+        // 确认用户认为对方是谁
+        function confirmWho2() {
+            const whoInput = document.getElementById('whoInput2').value;
+            if (!whoInput.trim()) {
+                alert("请输入你的答案！");
+                return;
+            }
+            localStorage.setItem('forcedRelationship', 'true');
+            window.location.href = 'ido.html';
+        }
+    </script>
+    <script src="countdown.js"></script>
+    <script src="survey-nav.js"></script>
+</body>
+</html>

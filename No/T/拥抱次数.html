@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拥抱次数</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .question-container {
+            text-align: center;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            display: none;
+        }
+
+        .question-container.active {
+            display: block;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            text-align: center;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .option.selected {
+            background: #007bff;
+            color: white;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        button.prev {
+            background: #6c757d;
+        }
+
+        button.prev:hover {
+            background: #5a6268;
+        }
+    </style>
+    <link rel="stylesheet" href="survey-ui.css">
+</head>
+<body>
+    <div id="question3" class="question-container active">
+        <h2>过去一周，您与他人有过多少次拥抱？</h2>
+        <div class="options">
+            <div class="option" onclick="selectOption(this)">0</div>
+            <div class="option" onclick="selectOption(this)">1</div>
+            <div class="option" onclick="selectOption(this)">2-4</div>
+            <div class="option" onclick="selectOption(this)">5-8</div>
+            <div class="option" onclick="selectOption(this)">9-10</div>
+        </div>
+        <button class="prev" onclick="prevQuestion()">上一题</button>
+        <button class="next" onclick="nextQuestion()">下一题</button>
+    </div>
+
+    <script>
+        function selectOption(option) {
+            // 移除所有选项的选中状态
+            const options = document.querySelectorAll('#question3 .option');
+            options.forEach(opt => opt.classList.remove('selected'));
+
+            // 为当前选项添加选中状态
+            option.classList.add('selected');
+
+            // 如果选择的是“0”，跳转到 come.html
+            if (option.textContent === '0') {
+                window.location.href = 'come.html';
+            }
+            // 如果选择的是“9-10”，跳转到 loathe.html
+            else if (option.textContent === '9-10') {
+                window.location.href = 'loathe.html';
+            }
+        }
+
+        function nextQuestion() {
+            const selectedOption = document.querySelector('#question3 .option.selected');
+            if (!selectedOption) {
+                alert("请选择一个选项！");
+                return;
+            }
+            window.location.href = '日落意愿.html'; // 跳转到第四题
+        }
+
+        function prevQuestion() {
+            window.location.href = 'survey.html';
+        }
+    </script>
+    <script src="countdown.js"></script>
+    <script src="survey-nav.js"></script>
+</body>
+</html>

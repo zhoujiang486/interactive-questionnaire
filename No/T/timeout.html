@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时间到了</title>
+    <style>
+        * { box-sizing:border-box; letter-spacing:0; }
+        body { margin:0; height:100vh; overflow:hidden; display:grid; place-items:center; background:#000; color:#fff; font-family:Arial,sans-serif; }
+        .clock { position:fixed; inset:0; display:grid; place-items:center; color:#1e1e1e; font-size:min(32vw,420px); font-variant-numeric:tabular-nums; }
+        .message { position:relative; z-index:1; width:min(680px,calc(100% - 36px)); text-align:center; }
+        .message p { margin:0; font-size:clamp(21px,4vw,38px); line-height:1.5; opacity:0; animation:appear 2.4s ease .5s forwards; }
+        .memory { display:block; margin-top:20px; color:#8e1726; font-size:15px; opacity:0; animation:appear 1.6s ease 3s forwards; }
+        @keyframes appear { to { opacity:1; } }
+        @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important}}
+    </style>
+</head>
+<body>
+    <div class="clock">00:00</div>
+    <main class="message"><p>时间到了。<br>但这并不意味着我离开了。</p><span class="memory" id="memory"></span></main>
+    <script>
+        const name = localStorage.getItem('playerName');
+        const chosen = localStorage.getItem('chosenSurveyMinutes');
+        document.getElementById('memory').textContent = name ? `${name}，你给了我 ${chosen || 5} 分钟。我会记住。` : '我会记住你来过。';
+    </script>
+    <script src="ending.js" data-ending="timeout" data-title="超时" data-delay="5200"></script>
+</body>
+</html>

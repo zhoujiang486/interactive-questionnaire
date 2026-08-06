@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#245b9e">
+    <title>欢迎来到</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .welcome-to-button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #0056b3;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-bottom: 20px; /* 添加间距 */
+        }
+
+        .welcome-to-button:hover {
+            background-color: #0477f3;
+        }
+
+        .welcome-to-button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .reset-button {
+            padding: 10px 20px;
+            font-size: 14px;
+            background-color: #6c757d;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .reset-button:hover {
+            background-color: #5a6268;
+        }
+
+        .memory {
+            min-height: 20px;
+            margin: 0 0 18px;
+            color: #6a0a16;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <button class="welcome-to-button" id="welcomeButton" onclick="jumpToWelcome()">欢迎您来到这里</button>
+    <p class="memory" id="memory"></p>
+    <button class="reset-button" type="button" onclick="resetGame()">重新开始</button>
+
+    <script>
+        // 检查按钮是否已被点击
+        function checkButtonStatus() {
+            const isClicked = localStorage.getItem('introButtonClicked') === 'true';
+            let endings = [];
+            try { endings = JSON.parse(localStorage.getItem('discoveredEndings') || '[]'); } catch (error) { endings = []; }
+            if (isClicked) {
+                document.getElementById('welcomeButton').disabled = false;
+                document.getElementById('welcomeButton').textContent = '你已经来过了';
+            }
+            if (endings.length > 0) {
+                document.getElementById('memory').textContent = `我记得。你已经找到 ${endings.length} 个结局。`;
+            }
+        }
+
+        // 跳转逻辑
+        function jumpToWelcome() {
+            // 跳转到指定页面
+            window.location.href = 'No/welcome to.html';
+            // 记录按钮已被点击
+            localStorage.setItem('introButtonClicked', 'true');
+        }
+
+        function resetGame() {
+            const projectKeys = ['introButtonClicked','welcomeToButtonClicked','playerName','chosenSurveyMinutes','countdownTime','timeWasCorrected','sleepTime','deviceUsage','surveyAnswers','surveyStep','surveyReviewed','forcedRelationship','deniedHumanity','messageDestroyed','discoveredEndings','lastEnding'];
+            projectKeys.forEach((key) => localStorage.removeItem(key));
+            ['unifiedSurveyHistory','questionNavigationTrail','surveyReturnPage','questionNavBack'].forEach((key) => sessionStorage.removeItem(key));
+            window.location.reload();
+        }
+
+        // 页面加载时检查按钮状态
+        checkButtonStatus();
+    </script>
+</body>
+    <script>
+      if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('./sw.js');
+    </script>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>填写质疑</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="survey-ui.css">
+</head>
+<body>
+    <div id="question12" class="question-container active">
+        <h2 id="dynamicQuestion">每天会睡<span id="sleepTime"></span>，且每天电子产品使用时间为<span id="deviceUsage"></span>。你认真的吗？</h2>
+        <div class="options">
+            <div class="option" onclick="selectOption(this)">随便选的</div>
+            <div class="option" onclick="selectOption(this)">没认真选</div>
+            <div class="option" onclick="selectOption(this)">当然是认真的</div>
+        </div>
+        <button class="next" onclick="jumpToThirdQuestion()">下一题</button>
+    </div>
+
+    <script src="scripts.js"></script>
+    <script>
+        // 动态显示用户的选择
+        const sleepTime = localStorage.getItem('sleepTime');
+        const deviceUsage = localStorage.getItem('deviceUsage');
+
+        document.getElementById('sleepTime').textContent = sleepTime;
+        document.getElementById('deviceUsage').textContent = deviceUsage;
+
+        function jumpToThirdQuestion() {
+            const selectedOption = document.querySelector('#question12 .option.selected');
+            if (!selectedOption) {
+                alert("哈？"); // 弹窗提示
+                return;
+            }
+            window.location.href = '拥抱次数.html'; // 跳转到第三题
+        }
+    </script>
+    <script src="countdown.js"></script>
+    <script src="survey-nav.js"></script>
+</body>
+</html>

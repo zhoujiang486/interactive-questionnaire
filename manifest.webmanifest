@@ -1,0 +1,10 @@
+{
+  "name": "姜姜问卷分支体验",
+  "short_name": "问卷体验",
+  "start_url": "./welcome.html",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#245b9e",
+  "lang": "zh-CN",
+  "icons": []
+}

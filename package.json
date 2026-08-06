@@ -1,0 +1,33 @@
+{
+  "name": "jiangjiang-questionnaire",
+  "version": "1.0.0",
+  "private": true,
+  "description": "一款以问卷为外壳的分支式心理恐怖互动叙事作品",
+  "main": "electron-main.cjs",
+  "scripts": {
+    "app": "electron .",
+    "build:win": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^37.2.4",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.jiangjiang.questionnaire",
+    "productName": "问卷",
+    "asar": true,
+    "files": [
+      "welcome.html",
+      "manifest.webmanifest",
+      "sw.js",
+      "No/**/*",
+      "electron-main.cjs"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": ["portable"]
+    }
+  }
+}

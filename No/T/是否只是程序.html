@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>是否只是程序</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .question-container {
+            text-align: center;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            display: none;
+        }
+
+        .question-container.active {
+            display: block;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            text-align: center;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .option.selected {
+            background: #007bff;
+            color: white;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        button.prev {
+            background: #6c757d;
+        }
+
+        button.prev:hover {
+            background: #5a6268;
+        }
+    </style>
+    <link rel="stylesheet" href="survey-ui.css">
+</head>
+<body>
+    <div id="question4" class="question-container active">
+        <h2>到这里为止，你觉得正在和你说话的“我”，只是网页程序吗？</h2>
+        <div class="options">
+            <div class="option" onclick="selectOption(this)">是的</div>
+            <div class="option" onclick="selectOption(this)">不是</div>
+        </div>
+        <button class="prev" onclick="prevQuestion()">上一题</button>
+        <button class="next" onclick="nextQuestion()">下一题</button>
+    </div>
+
+    <script>
+        // 获取 URL 参数
+        const urlParams = new URLSearchParams(window.location.search);
+        const fromPage = urlParams.get('from'); // 获取来源页面
+
+        function selectOption(option) {
+            // 移除所有选项的选中状态
+            const options = document.querySelectorAll('#question4 .option');
+            options.forEach(opt => opt.classList.remove('selected'));
+
+            // 为当前选项添加选中状态
+            option.classList.add('selected');
+        }
+
+        function nextQuestion() {
+            const selectedOption = document.querySelector('#question4 .option.selected');
+            if (!selectedOption) {
+                alert("请选择一个选项！");
+                return;
+            }
+
+            if (selectedOption.textContent.includes("是的")) {
+                window.location.href = '是否愿意回来.html'; // 跳转到第五题
+            } else {
+                window.location.href = '我是谁.html'; // 跳转到第六题
+            }
+        }
+
+        function prevQuestion() {
+            // 根据来源页面跳转到正确的上一题
+            if (fromPage === '7') {
+                window.location.href = '日落意愿.html'; // 从第七题跳转过来
+            } else if (fromPage === '9') {
+                window.location.href = '临近日落是否出门.html'; // 从第九题跳转过来
+            } else if (fromPage === '10') {
+                window.location.href = '是否陪我看日落.html'; // 从第十题跳转过来
+            } else {
+                window.location.href = '拥抱次数.html'; // 默认跳转到第三题
+            }
+        }
+    </script>
+
+    <script src="countdown.js"></script>
+    <script src="survey-nav.js"></script>
+</body>
+</html>

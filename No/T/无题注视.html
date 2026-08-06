@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>无题注视</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="survey-ui.css">
+</head>
+<body>
+    <div class="question-container active">
+        <h2>这里并没有题目，只有我在这里注视着你</h2>
+        <button onclick="jumpToFirstQuestion()">回到第一题</button>
+    </div>
+
+    <script>
+        function jumpToFirstQuestion() {
+            window.location.href = 'survey.html';
+        }
+    </script>
+    <script src="countdown.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#245b9e">
+    <title>项目分支测试入口</title>
+    <style>
+        * { box-sizing:border-box; letter-spacing:0; }
+        body { margin:0; background:#f4f4f2; color:#1d1d1d; font-family:"Microsoft YaHei",Arial,sans-serif; }
+        header { padding:24px max(20px,calc((100% - 1080px)/2)); background:#fff; border-bottom:1px solid #d5d5d2; }
+        h1 { margin:0 0 8px; font-size:24px; } header p { margin:0; color:#666; }
+        main { width:min(1080px,calc(100% - 40px)); margin:26px auto; }
+        .state { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; border-bottom:1px solid #ccc; }
+        .state code { overflow-wrap:anywhere; color:#77202b; }
+        button,a { min-height:42px; border:1px solid #aaa; border-radius:4px; background:#fff; color:#222; font:14px/1 Arial,sans-serif; cursor:pointer; text-decoration:none; }
+        button { padding:10px 14px; } a { display:flex; align-items:center; justify-content:center; padding:10px 12px; }
+        a:hover,button:hover { border-color:#8f1424; color:#8f1424; }
+        .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:20px; }
+        .group { padding:16px; border:1px solid #ccc; border-radius:6px; background:#fff; }
+        .group h2 { margin:0 0 12px; font-size:16px; }
+        .links { display:grid; gap:8px; }
+        .danger { color:#8f1424; }
+        @media(max-width:760px){.grid{grid-template-columns:1fr}.state{align-items:flex-start;flex-direction:column}}
+    </style>
+</head>
+<body>
+    <header><h1>项目分支测试入口</h1><p>直接进入关键节点，便于验证视觉、跳转和结局状态。</p></header>
+    <main>
+        <section class="state"><div><strong>当前状态：</strong><code id="state"></code></div><button type="button" id="reset">清空测试状态</button></section>
+        <div class="grid">
+            <section class="group"><h2>开场与问卷</h2><div class="links"><a href="welcome.html">完整流程</a><a href="No/welcome to.html">访问确认</a><a href="No/Time/time.html">时间滚轴校准</a><a href="No/Time/ok.html">问卷时长</a><a href="No/T/survey.html">统一问卷</a></div></section>
+            <section class="group"><h2>新接入分支</h2><div class="links"><a href="No/T/with.html">陪你发呆</a><a href="No/T/拒绝陪伴的原因.html">拒绝陪伴</a><a href="No/T/我是否真实.html">是否为人类</a><a href="No/12拥抱次数.html">阅后即焚</a><a href="No/T/timeout.html">超时结局</a></div></section>
+            <section class="group"><h2>全部结局</h2><div class="links"><a href="No/T/heart.html">拥抱</a><a href="No/T/loathe.html">嫉妒</a><a href="No/T/yes.html">确认</a><a href="No/T/ido.html">占有</a><a href="No/T/me.html">邀请</a><a href="No/T/youandi.html">唯一幸福</a><a href="No/T/oh.html">承认</a></div></section>
+        </div>
+    </main>
+    <script>
+        const keys = ['playerName','chosenSurveyMinutes','countdownTime','timeWasCorrected','sleepTime','deviceUsage','surveyAnswers','surveyStep','surveyReviewed','forcedRelationship','deniedHumanity','messageDestroyed','discoveredEndings','lastEnding'];
+        function showState(){ const data={}; keys.forEach((key)=>{ if(localStorage.getItem(key)!==null)data[key]=localStorage.getItem(key); }); document.getElementById('state').textContent=JSON.stringify(data); }
+        document.getElementById('reset').addEventListener('click',()=>{ keys.concat(['introButtonClicked','welcomeToButtonClicked']).forEach((key)=>localStorage.removeItem(key)); sessionStorage.clear(); showState(); });
+        showState();
+    </script>
+</body>
+    <script>
+      if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('./sw.js');
+    </script>
+</html>

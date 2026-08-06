@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>不看日落的原因</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .question-container {
+            text-align: center;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            display: none;
+        }
+
+        .question-container.active {
+            display: block;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            text-align: center;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .option.selected {
+            background: #007bff;
+            color: white;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+    <link rel="stylesheet" href="survey-ui.css">
+</head>
+<body>
+    <div id="question8" class="question-container active">
+        <h2>更接近您的原因是？</h2>
+        <div class="options">
+            <div class="option" onclick="selectOption(this)">当时有兴趣，但很可能忙着忙着就忘了</div>
+            <div class="option" onclick="selectOption(this)">这类事情本身不太吸引我</div>
+        </div>
+        <button class="next" onclick="nextQuestion()">下一题</button>
+    </div>
+
+    <script>
+        function selectOption(option) {
+            // 移除所有选项的选中状态
+            const options = document.querySelectorAll('#question8 .option');
+            options.forEach(opt => opt.classList.remove('selected'));
+
+            // 为当前选项添加选中状态
+            option.classList.add('selected');
+        }
+
+        function nextQuestion() {
+            const selectedOption = document.querySelector('#question8 .option.selected');
+            if (!selectedOption) {
+                alert("请选择一个选项！");
+                return;
+            }
+
+            // 根据选择跳转到不同页面
+            if (selectedOption.textContent === '当时有兴趣，但很可能忙着忙着就忘了') {
+                window.location.href = '临近日落是否出门.html'; // 跳转到第九题
+            } else if (selectedOption.textContent === '这类事情本身不太吸引我') {
+                window.location.href = '是否陪我看日落.html'; // 跳转到第十题
+            }
+        }
+    </script><script src="countdown.js"></script>
+    <script src="survey-nav.js"></script>
+</body>
+</html>

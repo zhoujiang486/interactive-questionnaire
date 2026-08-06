@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oh</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+    <link rel="stylesheet" href="survey-ui.css">
+</head>
+<body>
+    <div class="text" id="thanksText">谢谢你</div>
+    <script>
+        const playerName = localStorage.getItem('playerName');
+        if (playerName) {
+            document.getElementById('thanksText').textContent = `谢谢你，${playerName}`;
+        }
+    </script>
+    <script src="ending.js" data-ending="recognition" data-title="承认" data-delay="2200"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五分钟问卷旧版</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            position: relative;
+        }
+
+        .question-container {
+            text-align: center;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: none; /* 初始隐藏 */
+        }
+
+        .question-container.active {
+            display: block; /* 显示当前问题 */
+        }
+
+        .question-container h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .question-container .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .question-container .option {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .question-container .option.selected {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        .question-container button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .question-container button:hover {
+            background-color: #0056b3;
+        }
+
+        /* 倒计时样式 */
+        #countdown {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: #333;
+            z-index: 1000;
+        }
+
+        #countdown.red {
+            color: red;
+        }
+
+        /* 黑屏样式 */
+        .black-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1001;
+        }
+
+        .black-screen .text {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+    <link rel="stylesheet" href="survey-ui.css">
+</head>
+<body>
+    <!-- 倒计时显示 -->
+    <div id="countdown">05:00</div>
+
+    <!-- 问卷部分 -->
+    <div id="question1" class="question-container active">
+        <h2>您每天会睡多少小时？</h2>
+        <div class="options">
+            <div class="option" onclick="selectOption(this)">1-4小时</div>
+            <div class="option" onclick="selectOption(this)">4-8小时</div>
+            <div class="option" onclick="selectOption(this)">8-12小时</div>
+            <div class="option" onclick="selectOption(this)">12-16小时</div>
+            <div class="option" onclick="selectOption(this)">16-20小时</div>
+            <div class="option" onclick="selectOption(this)">20-24小时</div>
+        </div>
+        <button class="prev" onclick="jumpToZeroQuestion()">上一题</button>
+        <button class="next" onclick="nextQuestion()">下一题</button>
+    </div>
+
+    <!-- 黑屏 -->
+    <div id="blackScreen" class="black-screen">
+        <div class="text">时间到了。但这并不意味着我离开了</div>
+    </div>
+
+    <script>
+        // 倒计时逻辑
+        let timeLeft = 300; // 5 分钟，单位为秒
+        const countdownElement = document.getElementById('countdown');
+        const blackScreen = document.getElementById('blackScreen');
+
+        function updateCountdown() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            countdownElement.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+            // 最后 1 分钟变为红色
+            if (timeLeft <= 60) {
+                countdownElement.classList.add('red');
+            }
+
+            // 倒计时结束
+            if (timeLeft <= 0) {
+                clearInterval(interval);
+                showBlackScreen();
+            }
+
+            timeLeft--; // 每秒减少 1 秒
+        }
+
+        // 显示黑屏
+        function showBlackScreen() {
+            // 隐藏所有问卷内容
+            document.querySelectorAll('.question-container').forEach(container => {
+                container.style.display = 'none';
+            });
+
+            // 显示黑屏和提示文字
+            blackScreen.style.display = 'flex';
+        }
+
+        // 启动倒计时
+        const interval = setInterval(updateCountdown, 1000);
+
+        // 问卷逻辑
+        let currentQuestion = 1;
+
+        function selectOption(option) {
+            const options = option.parentElement.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            option.classList.add('selected');
+        }
+
+        function nextQuestion() {
+            const currentContainer = document.getElementById(`question${currentQuestion}`);
+            const selectedOption = currentContainer.querySelector('.option.selected');
+
+            if (!selectedOption) {
+                alert("请选择一个选项！");
+                return;
+            }
+
+            if (currentQuestion === 1 && selectedOption.textContent.includes("20-24")) {
+                window.location.href = '多陪陪我.html'; // 跳转到隐藏题目
+            } else {
+                currentQuestion++;
+                if (currentQuestion <= 5) {
+                    document.getElementById(`question${currentQuestion}`).classList.add('active');
+                }
+            }
+        }
+
+        function jumpToZeroQuestion() {
+            window.location.href = '无题注视.html'; // 跳转到第0题
+        }
+    </script>
+</body>
+</html>

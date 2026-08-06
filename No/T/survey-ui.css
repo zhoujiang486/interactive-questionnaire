@@ -1,0 +1,14 @@
+* { box-sizing: border-box; letter-spacing: 0; }
+body { background: #f4f7f9 !important; color: #20313d !important; font-family: Arial, "Microsoft YaHei", sans-serif !important; }
+.question-container { display: block !important; width: min(620px, calc(100% - 28px)) !important; max-width: 620px !important; margin: 24px auto !important; padding: 28px !important; background: #fff !important; border: 1px solid #cbd8e0 !important; border-radius: 6px !important; box-shadow: 0 12px 30px rgba(36, 77, 102, .08) !important; }
+.question-container h2 { margin: 0 0 24px !important; color: #20313d !important; font-size: 22px !important; line-height: 1.5 !important; font-weight: 600 !important; }
+.options { gap: 9px !important; margin-bottom: 22px !important; }
+.option { min-height: 46px !important; padding: 12px 15px !important; border: 1px solid #cbd8e0 !important; border-radius: 4px !important; background: #f8fbfd !important; color: #20313d !important; font-size: 16px !important; line-height: 1.45 !important; }
+.option:hover { transform: none !important; background: #eef5f9 !important; border-color: #7092a8 !important; }
+.option.selected { background: #e8f2f7 !important; border-color: #2d6585 !important; box-shadow: inset 3px 0 #2d6585 !important; color: #1f4d66 !important; }
+button { min-height: 42px !important; padding: 9px 17px !important; border: 1px solid #2d6585 !important; border-radius: 4px !important; background: #2d6585 !important; color: #fff !important; font-size: 15px !important; }
+button:hover { background: #204c66 !important; }
+button.prev { border-color: #aebdc6 !important; background: #fff !important; color: #365466 !important; }
+button.prev:hover { background: #eef5f9 !important; }
+.question-container > button.prev, .question-container > button.next, .question-container > button.confirm { width: calc(50% - 8px) !important; margin: 4px !important; vertical-align: middle !important; }
+@media (max-width: 560px) { .question-container { padding: 22px 17px !important; } .question-container h2 { font-size: 20px !important; } }

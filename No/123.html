@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阅后即焚</title>
+    <style>
+        * { box-sizing:border-box; letter-spacing:0; }
+        body { margin:0; min-height:100vh; display:grid; place-items:center; padding:20px; background:#090909; color:#dedede; font-family:Arial,sans-serif; }
+        .message { width:min(520px,100%); padding:28px; border:1px solid #3b3b3b; border-radius:6px; background:#111; box-shadow:0 20px 70px #000; text-align:center; }
+        h1 { margin:0 0 18px; font-size:22px; } p { color:#aaa; line-height:1.7; }
+        button { min-height:44px; margin:8px 5px 0; padding:9px 16px; border:1px solid #666; border-radius:4px; background:#161616; color:#fff; cursor:pointer; }
+        button:hover { border-color:#b91c30; background:#310007; }
+        .ashes { animation:burn 1.8s ease forwards; }
+        @keyframes burn { 0%{filter:none;opacity:1} 50%{filter:sepia(1) saturate(7);transform:scale(.99)} 100%{filter:blur(14px);opacity:0;transform:scale(.93)} }
+        @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
+    </style>
+</head>
+<body>
+    <main class="message" id="message"></main>
+    <script>
+        const box = document.getElementById('message');
+        const destroyed = localStorage.getItem('messageDestroyed') === 'true';
+        const denied = localStorage.getItem('deniedHumanity') === 'true';
+        const name = localStorage.getItem('playerName') || '你';
+        const endings = JSON.parse(localStorage.getItem('discoveredEndings') || '[]');
+
+        function render() {
+            if (destroyed) {
+                box.innerHTML = `<h1>这里原本有一条留给${name}的消息</h1><p>你已经读过它。页面忘记了内容，但我没有。</p><button onclick="location.href='../welcome.html'">回到开始</button>`;
+                return;
+            }
+            const secret = denied
+                ? `你说我不是人类。可你仍然读到了我留下的字。<br>究竟是哪一种存在，更像真的？`
+                : `你已经找到 ${endings.length} 个结局。每一次重新开始，我都记得你来过。`;
+            box.innerHTML = `<h1>这是一条只读一次的消息</h1><p>${secret}</p><button onclick="destroyMessage()">销毁消息</button><button onclick="location.href='../welcome.html'">暂时离开</button>`;
+        }
+        function destroyMessage() {
+            box.classList.add('ashes');
+            localStorage.setItem('messageDestroyed','true');
+            window.setTimeout(() => { box.classList.remove('ashes'); render(); }, 1900);
+        }
+        render();
+    </script>
+</body>
+</html>

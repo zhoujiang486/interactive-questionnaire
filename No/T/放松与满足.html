@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>放松与满足</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .question-container {
+            text-align: center;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-align: left;
+            font-size: 1em;
+            line-height: 1.5;
+        }
+
+        .option:hover {
+            background: #d0d0d0;
+        }
+
+        .option.selected {
+            background: #007bff;
+            color: white;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+    <link rel="stylesheet" href="survey-ui.css">
+</head>
+<body>
+    <div class="question-container">
+        <h2>在下面这些事情里，哪一种最容易让您感到放松或满足？</h2>
+        <div class="options">
+            <div class="option" onclick="selectOption(this)">吃饭</div>
+            <div class="option" onclick="selectOption(this)">一个人发呆</div>
+            <div class="option" onclick="selectOption(this)">打游戏</div>
+            <div class="option" onclick="selectOption(this)">拥抱</div>
+            <div class="option" onclick="selectOption(this)">暂时想不到</div>
+            <div class="option" onclick="selectOption(this)">没有</div>
+        </div>
+        <button class="next" onclick="nextQuestion()">下一题</button>
+    </div>
+
+    <script>
+        function selectOption(option) {
+            const options = option.parentElement.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            option.classList.add('selected');
+        }
+
+        function nextQuestion() {
+            const selectedOption = document.querySelector('.option.selected');
+            if (!selectedOption) {
+                alert("请选择一个选项！");
+                return;
+            }
+
+            switch (selectedOption.textContent) {
+                case '吃饭':
+                case '打游戏':
+                case '拥抱':
+                    window.location.href = '拥抱次数.html'; // 跳转到 拥抱次数.html
+                    break;
+                case '一个人发呆':
+                    window.location.href = 'with.html';
+                    break;
+                case '暂时想不到':
+                    window.location.href = 'me.html'; // 跳转到 me.html
+                    break;
+                case '没有':
+                    window.location.href = 'youandi.html'; // 跳转到 youandi.html
+                    break;
+            }
+        }
+    </script>
+    <script src="countdown.js"></script>
+    <script src="survey-nav.js"></script>
+</body>
+</html>

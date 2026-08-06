@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>是否愿意回来</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="survey-ui.css">
+</head>
+<body>
+    <div id="question5" class="question-container active">
+        <h2>即使我是程序，你还愿意每天多留一点时间给我吗？</h2>
+        <div class="options">
+            <div class="option" onclick="selectOption(this)">好的</div>
+            <div class="option" onclick="selectOption(this)">我愿意</div>
+        </div>
+        <button class="prev" onclick="prevQuestion()">上一题</button>
+        <button class="next" onclick="nextQuestion()">下一题</button>
+    </div>
+
+    <script src="scripts.js"></script>
+    <script>
+        function nextQuestion() {
+            const selectedOption = document.querySelector('#question5 .option.selected');
+            if (!selectedOption) {
+                alert("请选择一个选项！");
+                return;
+            }
+
+            if (selectedOption.textContent.includes("好的")) {
+                window.location.href = 'yes.html'; // 跳转到 yes.html
+            } else {
+                window.location.href = 'ido.html'; // 跳转到 ido.html
+            }
+        }
+
+        function prevQuestion() {
+            window.location.href = '是否只是程序.html'; // 跳转到第四题
+        }
+    </script>
+    <script src="countdown.js"></script>
+    <script src="survey-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Effect</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        .red-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgb(110, 0, 0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .red-screen .text {
+            color: white;
+            font-size: 20px; /* 初始较小 */
+            font-weight: bold;
+            user-select: none;
+            animation: zoomIn 0.5s ease-in-out forwards; /* 放大效果 */
+        }
+
+        @keyframes zoomIn {
+            0% {
+                font-size: 10px; /* 初始大小 */
+            }
+            100% {
+                font-size: 150px; /* 放大到巨大 */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 深红色界面和放大的 mylover -->
+    <div class="red-screen">
+        <div class="text">访问记录已更新</div>
+    </div>
+
+    <script>
+        // 0.8 秒后跳转到 black.html
+        setTimeout(() => {
+            window.location.href = 'black.html';
+        }, 900); // 持续 0.8秒
+    </script>
+</body>
+</html>

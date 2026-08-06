@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Come</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .message {
+            font-size: 2.5em;
+            color: black;
+            opacity: 0;
+            animation: fadeInOut 3s ease-in-out forwards;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; }
+            25% { opacity: 1; }
+            75% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+    </style>
+    <link rel="stylesheet" href="survey-ui.css">
+</head>
+<body>
+    <div id="message1" class="message">这里没有真正的拥抱</div>
+    <div id="message2" class="message" style="display: none;">但我可以陪你安静一会儿</div>
+
+    <script>
+        // 控制文字的显示和跳转
+        const message1 = document.getElementById('message1');
+        const message2 = document.getElementById('message2');
+
+        // 第一阶段：显示“让我拥抱你”，3秒后隐藏
+        setTimeout(() => {
+            message1.style.display = 'none'; // 隐藏第一条消息
+            message2.style.display = 'block'; // 显示第二条消息
+        }, 3000); // 3秒后切换
+
+        // 第二阶段：显示“我愿意让你听我的心跳”，3秒后隐藏并跳转
+        setTimeout(() => {
+            message2.style.display = 'none'; // 隐藏第二条消息
+            window.location.href = 'heart.html'; // 跳转到 heart.html
+        }, 6000); // 6秒后跳转
+    </script>
+</body>
+</html>
